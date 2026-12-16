@@ -1,0 +1,18 @@
+{
+  "mode": "combinatorial_stack_optimize",
+  "requiredStatutoryGates": [
+    "ONC_B11_SOURCE_ATTR",
+    "ONC_B11_IRM_GOV",
+    "ONC_G10_FHIR_API",
+    "ONC_NO_OPEN_SURVEILLANCE",
+    "EU_AI_ART15_ROBUST",
+    "EU_AI_ART19_LOGS",
+    "NIS2_ART21_SUPPLY",
+    "NIS2_ART23_24H_SLA",
+    "SEC_SOC2_TYPE2",
+    "SEC_ZERO_RETENTION",
+    "SEC_TLS13_HSTS"
+  ],
+  "maxStackAnnualTcoUsd": 240000,
+  "coupledRiskCeiling": 12950
+}
