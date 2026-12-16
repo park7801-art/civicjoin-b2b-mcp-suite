@@ -14,6 +14,32 @@ All **20 limited-permission Actors** and **100 pre-configured task presets** run
 | **AI Agent & IDE Integration** | Custom REST wrappers required | **Native Hosted OAuth MCP (`mcp.apify.com`) & Local `stdio`** | 
 | **Security & Agentic Payments** | Full account credentials | **`LIMITED_PERMISSIONS` across all 20 Actors** (prepaid agent-token ready) | 
 
+## Live Interactive 512K-State Playground & Automated CI/CD GitHub Action
+
+- **Live Browser Sandbox (Zero Install)**: [**Launch the Interactive 4-Hub Deterministic Matrix Solver Playground (`GitHub Pages`)**](https://park7801-art.github.io/civicjoin-b2b-mcp-suite/)
+- **Automated PR & Weekly Scheduled CI/CD Gate (`GitHub Marketplace Action`)**: Embed deterministic 16-gate statutory & vendor compliance checks directly into `.github/workflows/compliance-gate.yml` so every Pull Request and Monday security schedule emits a cryptographic **SHA-256 audit certificate**:
+
+```yaml
+name: Automated Statutory & Vendor Compliance Gate
+on:
+  pull_request:
+  schedule:
+    - cron: '0 8 * * 1'
+
+jobs:
+  deterministic_audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run CivicJoin v6.0 Deterministic 16-Gate Solver
+        uses: park7801-art/civicjoin-b2b-mcp-suite@v6.0.0
+        with:
+          apify_token: ${{ secrets.APIFY_TOKEN }}
+          hub_domain: eu_security_18 # eu_security_18 | healthcare_onc_20 | sec_kyb_ma_17 | saas_ipaas_16
+          solver_mode: combinatorial_stack_optimize
+```
+
+- **Turnkey n8n Weekly Automation Templates**: Import [`workflows/n8n_weekly_eu_onc_compliance_gate.json`](./workflows/n8n_weekly_eu_onc_compliance_gate.json) or [`workflows/n8n_weekly_sec_kyb_ma_monitor.json`](./workflows/n8n_weekly_sec_kyb_ma_monitor.json) into n8n Cloud or Self-Hosted for zero-code weekly compliance monitoring.
+
 ## Quickstart 1: Zero-Token OAuth MCP Setup (Cursor, Claude Code, VS Code)
 
 Connect the **3 Master 360° Waterfall Hubs** plus dynamic discovery across all 20 CivicJoin registries via Apify's official Streamable HTTP MCP server. On first connection, your browser opens to approve OAuth access without storing raw tokens in plain text.
