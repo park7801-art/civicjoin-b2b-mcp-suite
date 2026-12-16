@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.park7801-art/civicjoin-b2b-mcp-suite",
+  "title": "CivicJoin ONC Health IT, EU AI Act & B2B KYB MCP",
+  "description": "Zero-key US ONC Clinical AI, EU AI Act/NIS2 512K-state compliance solver & 20 B2B KYB tools.",
+  "version": "6.0.0",
+  "repository": {
+    "url": "https://github.com/park7801-art/civicjoin-b2b-mcp-suite",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=actors,civicjoin/braze-alloys-enterprise-martech-partners,civicjoin/us-onc-certified-health-it-ehr-vendors,civicjoin/gong-amplitude-workato-revops-ipaas-partners,civicjoin/notion-clickup-asana-automation-agencies"
+    }
+  ]
+}
