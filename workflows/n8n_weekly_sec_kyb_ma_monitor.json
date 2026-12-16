@@ -1,0 +1,99 @@
+{
+  "name": "Weekly US Corporate KYB, SEC M&A, FTC HSR & Enterprise SaaS TCO Monitor (CivicJoin v6.0)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Weekly Monday 09:00 Deal & KYB Cron",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/civicjoin~notion-clickup-asana-automation-agencies/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"combinatorial_stack_optimize\",\n  \"maxStackAnnualTcoUsd\": 240000,\n  \"coupledRiskCeiling\": 12950\n}"
+      },
+      "id": "2",
+      "name": "CivicJoin #17 SEC M&A, KYB & UCC-1 512K Solver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/civicjoin~gong-amplitude-workato-revops-ipaas-partners/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"combinatorial_stack_optimize\",\n  \"maxStackAnnualTcoUsd\": 240000\n}"
+      },
+      "id": "3",
+      "name": "CivicJoin #16 AI/SaaS & iPaaS FinOps 512K Solver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Monday 09:00 Deal & KYB Cron": {
+      "main": [
+        [
+          {
+            "node": "CivicJoin #17 SEC M&A, KYB & UCC-1 512K Solver",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "CivicJoin #16 AI/SaaS & iPaaS FinOps 512K Solver",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
