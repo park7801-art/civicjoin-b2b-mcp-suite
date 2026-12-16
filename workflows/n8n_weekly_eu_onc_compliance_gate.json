@@ -1,0 +1,99 @@
+{
+  "name": "Weekly ONC Clinical AI & EU AI Act / NIS2 Deterministic Vendor Compliance Gate (CivicJoin v6.0)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Every Monday 08:00 Compliance Cron",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/civicjoin~braze-alloys-enterprise-martech-partners/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"combinatorial_stack_optimize\",\n  \"maxStackAnnualTcoUsd\": 240000,\n  \"coupledRiskCeiling\": 12950\n}"
+      },
+      "id": "2",
+      "name": "CivicJoin #18 EU AI Act & NIS2 512K Solver",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/civicjoin~us-onc-certified-health-it-ehr-vendors/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"matrix_audit_single_batch\",\n  \"includeRemediationDelta\": true\n}"
+      },
+      "id": "3",
+      "name": "CivicJoin #20 US HHS ONC HTI-1 Batch Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00 Compliance Cron": {
+      "main": [
+        [
+          {
+            "node": "CivicJoin #18 EU AI Act & NIS2 512K Solver",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "CivicJoin #20 US HHS ONC HTI-1 Batch Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
