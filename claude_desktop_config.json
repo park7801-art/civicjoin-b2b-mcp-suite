@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "civicjoin-b2b-intelligence": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server@latest",
+        "--tools",
+        "actors,civicjoin/gong-amplitude-workato-revops-ipaas-partners,civicjoin/notion-clickup-asana-automation-agencies,civicjoin/braze-alloys-enterprise-martech-partners,civicjoin/us-onc-certified-health-it-ehr-vendors"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
