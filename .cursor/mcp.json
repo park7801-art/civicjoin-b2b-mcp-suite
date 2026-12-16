@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "civicjoin-b2b-suite": {
+      "url": "https://mcp.apify.com?tools=actors,civicjoin/gong-amplitude-workato-revops-ipaas-partners,civicjoin/notion-clickup-asana-automation-agencies,civicjoin/braze-alloys-enterprise-martech-partners,civicjoin/us-onc-certified-health-it-ehr-vendors"
+    }
+  }
+}
