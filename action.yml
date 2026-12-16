@@ -1,0 +1,82 @@
+name: "CivicJoin Deterministic ONC EU AI NIS2 & SEC KYB Gate"
+author: "CivicJoin Data"
+description: "Deterministic 16-gate ONC HTI-1, EU AI Act, NIS2, SEC KYB & AI stack CI audit with SHA-256 certificate."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  apify_token:
+    description: "Apify API Token (stored in GitHub Actions Secrets as APIFY_TOKEN)"
+    required: true
+  hub_domain:
+    description: "Target v6.0 Solver Hub: eu_security_18 | healthcare_onc_20 | sec_kyb_ma_17 | saas_ipaas_16"
+    required: false
+    default: "eu_security_18"
+  solver_mode:
+    description: "Solver execution mode: combinatorial_stack_optimize ($0.25) or matrix_audit_single_batch ($0.12)"
+    required: false
+    default: "combinatorial_stack_optimize"
+  max_tco_usd:
+    description: "Maximum combined annual TCO ceiling in USD"
+    required: false
+    default: "240000"
+  coupled_risk_ceiling:
+    description: "Maximum allowed coupled 16-dimension risk score"
+    required: false
+    default: "12950"
+
+outputs:
+  audit_sha256:
+    description: "Deterministic SHA-256 cryptographic audit certificate hash"
+    value: ${{ steps.run_solver.outputs.audit_sha256 }}
+  elapsed_ms:
+    description: "Deterministic solver execution latency in milliseconds"
+    value: ${{ steps.run_solver.outputs.elapsed_ms }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Execute CivicJoin v6.0 Deterministic Compliance Solver
+      id: run_solver
+      shell: bash
+      env:
+        INPUT_TOKEN: ${{ inputs.apify_token }}
+        INPUT_HUB: ${{ inputs.hub_domain }}
+        INPUT_MODE: ${{ inputs.solver_mode }}
+        INPUT_TCO: ${{ inputs.max_tco_usd }}
+        INPUT_RISK: ${{ inputs.coupled_risk_ceiling }}
+      run: |
+        set -euo pipefail
+        case "$INPUT_HUB" in
+          healthcare_onc_20) SLUG="us-onc-certified-health-it-ehr-vendors" ;;
+          sec_kyb_ma_17)     SLUG="notion-clickup-asana-automation-agencies" ;;
+          saas_ipaas_16)     SLUG="gong-amplitude-workato-revops-ipaas-partners" ;;
+          *)                 SLUG="braze-alloys-enterprise-martech-partners" ;;
+        esac
+
+        PAYLOAD=$(jq -n \
+          --arg mode "$INPUT_MODE" \
+          --argjson tco "$INPUT_TCO" \
+          --argjson risk "$INPUT_RISK" \
+          '{mode: $mode, maxStackAnnualTcoUsd: $tco, coupledRiskCeiling: $risk, includeRemediationDelta: true}')
+
+        RESP=$(curl --fail --silent --show-error -X POST \
+          "https://api.apify.com/v2/acts/civicjoin~${SLUG}/run-sync-get-dataset-items?token=${INPUT_TOKEN}" \
+          -H "Content-Type: application/json" \
+          -d "$PAYLOAD")
+
+        SHA=$(echo "$RESP" | jq -r '.[0].deterministicAuditSha256 // "UNAVAILABLE"')
+        MS=$(echo "$RESP" | jq -r '.[0].elapsedMs // "0"')
+        STATES=$(echo "$RESP" | jq -r '.[0].totalPermutationsEvaluated // .[0].totalCandidatesEvaluated // 0')
+
+        echo "audit_sha256=${SHA}" >> "$GITHUB_OUTPUT"
+        echo "elapsed_ms=${MS}" >> "$GITHUB_OUTPUT"
+
+        {
+          echo "## 🛡️ CivicJoin Deterministic Statutory & Security Gate Certificate"
+          echo "- **Hub Actor**: \`civicjoin/${SLUG}\`"
+          echo "- **Solver Mode**: \`${INPUT_MODE}\`"
+          echo "- **Evaluated States**: \`${STATES}\` in \`${MS} ms\`"
+          echo "- **Deterministic SHA-256**: \`${SHA}\`"
+        } >> "$GITHUB_STEP_SUMMARY"
